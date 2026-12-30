@@ -1,0 +1,7 @@
+/* Offline: the page comes from the network when there is one, so updates arrive; otherwise from the copy kept here. */
+const C='vol27-1',F=['./','manifest.webmanifest','fonts/dm-sans.woff2','fonts/instrument-serif.woff2','fonts/instrument-serif-italic.woff2','icons/icon.svg','icons/icon-192.png'];
+addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('vol27-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(registration.scope))return;
+ if(r.mode==='navigate')e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();e.waitUntil(caches.open(C).then(c=>c.put('./',y)))}return x}).catch(()=>caches.match('./')));
+ else e.respondWith(caches.match(r).then(x=>x||fetch(r)))});

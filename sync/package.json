@@ -1,0 +1,15 @@
+{
+  "name": "vol27-sync",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "PAROLA": { "description": "La parola che mandi agli iscritti di Carta Bianca per attivare la sincronizzazione. Maiuscole e accenti non contano." },
+      "MAX_SPACES": { "description": "Quante persone al massimo possono attivare la copia online. Lascia 3000 per restare nel piano gratuito." },
+      "ORIGINS": { "description": "L'indirizzo del sito. Non cambiarlo." },
+      "AREA": { "description": "Dove restano i dati: Unione Europea. Non cambiarlo." }
+    }
+  }
+}

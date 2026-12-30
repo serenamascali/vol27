@@ -1,0 +1,18 @@
+{
+  "name": "vol27-sync",
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+  "observability": { "enabled": false },
+  "vars": {
+    "ORIGINS": "https://serenamascali.github.io",
+    "MAX_SPACES": "3000",
+    "AREA": "eu"
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "SPACE", "class_name": "Space" },
+      { "name": "GATE", "class_name": "Gate" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Space", "Gate"] }]
+}

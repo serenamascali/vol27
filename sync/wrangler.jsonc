@@ -5,7 +5,7 @@
   "keep_vars": true,
   "observability": { "enabled": false },
   "vars": {
-    "ORIGINS": "https://serenamascali.github.io",
+    "ORIGINS": "https://vol27.cartabianca.workers.dev,https://serenamascali.github.io",
     "MAX_SPACES": "3000",
     "AREA": "eu"
   },

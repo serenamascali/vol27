@@ -2,9 +2,10 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>if(location.hostname.endsWith('.github.io')&&location.hash!=='#resta')location.replace('https://vol27.cartabianca.workers.dev/'+location.hash)</script>
 <title>Vol. 27 · L’anno che voglio</title>
 <meta name="description" content="Un planner gratuito per il 2027, tra vita e lavoro. Resta tutto sul tuo dispositivo. Un progetto di Carta Bianca.">
-<link rel="canonical" href="https://serenamascali.github.io/vol27/">
+<link rel="canonical" href="https://vol27.cartabianca.workers.dev/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32">
@@ -12,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vol. 27">
 <meta name="theme-color" content="#fbfbf9">
-<meta property="og:type" content="website"><meta property="og:title" content="Vol. 27 · L’anno che voglio"><meta property="og:description" content="Un planner gratuito per il 2027, tra vita e lavoro. Resta tutto sul tuo dispositivo. Un progetto di Carta Bianca."><meta property="og:url" content="https://serenamascali.github.io/vol27/"><meta property="og:image" content="https://serenamascali.github.io/vol27/icons/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="it_IT">
+<meta property="og:type" content="website"><meta property="og:title" content="Vol. 27 · L’anno che voglio"><meta property="og:description" content="Un planner gratuito per il 2027, tra vita e lavoro. Resta tutto sul tuo dispositivo. Un progetto di Carta Bianca."><meta property="og:url" content="https://vol27.cartabianca.workers.dev/"><meta property="og:image" content="https://vol27.cartabianca.workers.dev/icons/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="it_IT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -945,8 +946,8 @@ $('#pickb').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
  ask(L('Ripristinare questa copia?','Restore this backup?'),L('Prende il posto di quello che c’è ora su questo dispositivo.','It replaces what is on this device now.')+(Y?L(' Vale anche per gli altri dispositivi collegati.',' This applies to your other linked devices too.'):''),L('Ripristina','Restore'),async()=>{try{await wipe();for(const[k,b]of ph)await putPh(k,b);S=fit(o.state);und=[];red=[];vw.ok=0;S.t=Date.now();await flush();ySoon();colors();draw();toast(L('Copia ripristinata.','Backup restored.'))}catch(x){toast(L('Non c’è abbastanza spazio per ripristinare tutto.','There is not enough space to restore everything.'))}})});
 /* ---------- the same planner on every device ----------
    The code never leaves the device: from it come an address, a password and the key that encrypts everything before it is sent. */
-const SYNC='https://vol27-sync.mascaliserena.workers.dev',SITE='https://serenamascali.github.io/vol27/',NEWS='https://lacartabianca.substack.com/';
-const privA=()=>`<a class="pva" href="${SYNC?'':SITE}privacy.html${S.lang==='it'?'':'#en'}" target="_blank" rel="noopener">Privacy</a>`;
+const SYNC='https://vol27-sync.cartabianca.workers.dev',SITE='https://vol27.cartabianca.workers.dev/',NEWS='https://lacartabianca.substack.com/';
+const privA=()=>`<a class="pva" href="${SYNC?'':SITE}privacy${S.lang==='it'?'':'#en'}" target="_blank" rel="noopener">Privacy</a>`;
 let Y=null,yRun=false,yAgain=false,yT=0,yAct=Date.now(),yErr='',yPend='';
 const yOn=()=>!!SYNC&&!!DB&&!!crypto.subtle,CA='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const cNew=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(b=>CA[b&31]).join(''),cFmt=c=>c.match(/.{4}/g).join('-');

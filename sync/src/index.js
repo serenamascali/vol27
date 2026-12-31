@@ -74,7 +74,7 @@ const run = async (req, env, url) => {
   const space = id => area.get(area.idFromName(id)), gate = env.GATE.get(env.GATE.idFromName('gate'));
   const out = (s, o) => o ? Response.json(o, { status: s }) : new Response(null, { status: s });
 
-  if (path === '/') return new Response('Vol. 27: la copia online funziona.', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
+  if (path === '/') return new Response('Vol. 27: la copia online funziona.' + (plain(env.PAROLA) ? '' : ' Manca ancora la parola: aggiungi PAROLA in Settings, Variables and Secrets.'), { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   if (path === '/v1/new' && m === 'POST') {
     const b = await req.json().catch(() => ({}));
     if (!ID.test(b.id) || !KEY.test(b.auth)) return out(400);

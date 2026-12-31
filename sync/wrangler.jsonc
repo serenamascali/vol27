@@ -2,6 +2,7 @@
   "name": "vol27-sync",
   "main": "src/index.js",
   "compatibility_date": "2026-06-01",
+  "keep_vars": true,
   "observability": { "enabled": false },
   "vars": {
     "ORIGINS": "https://serenamascali.github.io",

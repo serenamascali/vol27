@@ -889,7 +889,7 @@ $('#pickb').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
  ask(L('Ripristinare questa copia?','Restore this backup?'),L('Prende il posto di quello che c’è ora su questo dispositivo.','It replaces what is on this device now.')+(Y?L(' Vale anche per gli altri dispositivi collegati.',' This applies to your other linked devices too.'):''),L('Ripristina','Restore'),async()=>{try{await wipe();for(const[k,b]of ph)await putPh(k,b);S=fit(o.state);und=[];red=[];vw.ok=0;S.t=Date.now();await flush();ySoon();colors();draw();toast(L('Copia ripristinata.','Backup restored.'))}catch(x){toast(L('Non c’è abbastanza spazio per ripristinare tutto.','There is not enough space to restore everything.'))}})});
 /* ---------- the same planner on every device ----------
    The code never leaves the device: from it come an address, a password and the key that encrypts everything before it is sent. */
-const SYNC='',SITE='https://serenamascali.github.io/vol27/',NEWS='https://lacartabianca.substack.com/';
+const SYNC='https://vol27-sync.mascaliserena.workers.dev',SITE='https://serenamascali.github.io/vol27/',NEWS='https://lacartabianca.substack.com/';
 let Y=null,yRun=false,yAgain=false,yT=0,yAct=Date.now(),yErr='',yPend='';
 const yOn=()=>!!SYNC&&!!DB&&!!crypto.subtle,CA='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const cNew=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(b=>CA[b&31]).join(''),cFmt=c=>c.match(/.{4}/g).join('-');

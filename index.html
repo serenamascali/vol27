@@ -353,6 +353,9 @@ button.cap0{display:flex;justify-content:space-between;width:100%;text-align:sta
 
 .who .pic{position:relative}.who .pic img,.wfc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wfc{position:relative}#wface span{display:flex;gap:12px}
 #crop{margin:auto;padding:22px;width:min(476px,calc(100vw - 20px));max-height:94dvh;overflow:auto;border-radius:22px}#crop[open]{animation:wup .3s cubic-bezier(.2,.7,.2,1)}#crop h2{outline:0;margin-bottom:4px}.crs{position:relative;overflow:hidden;border-radius:16px;margin:14px 0 6px;background:#20242a;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.crs:active{cursor:grabbing}.crs img{position:absolute;left:0;top:0;max-width:none;max-height:none;transform-origin:0 0;pointer-events:none;will-change:transform}.crs i{position:absolute;left:50%;top:50%;translate:-50% -50%;box-shadow:0 0 0 999px rgb(20 24 30/.62);outline:2px solid #fff;pointer-events:none}.crz{display:flex;align-items:center;gap:14px;font-size:14px;margin-bottom:12px}.crz input{flex:1;touch-action:none}
+.ob.b{background:var(--app,#f3f6f7);font-weight:500;padding:0 16px}.obh{font-size:14px;color:#515151;white-space:nowrap;padding:0 10px 0 6px;align-self:center}@media(pointer:coarse){.obh{display:none}}
+.wb.dropping::after{content:attr(data-drop);position:absolute;inset:10px;z-index:4;display:grid;place-items:center;border:2.5px dashed #541613;border-radius:14px;background:rgb(255 255 255/.82);color:#541613;font:600 20px var(--sans);pointer-events:none}
+@media(max-width:640px){.wbempty .small{display:none}}
 </style>
 </head>
 <body>
@@ -650,6 +653,7 @@ const TOOLS=()=>[['sel',L('Sposta','Move'),'M4.500 3.500l11 6-4.700 1.500-2 4.70
 const sw=(a,list,on,k)=>list.map((c,i)=>`<button class="sw" data-a="${a}" data-v="${i}" aria-pressed="${on===i||on===c}" aria-label="${k} ${i+1}" style="--c:${c}"></button>`).join('');
 const strip=()=>{if(tool==='pen')return sw('wbink',INK,ink,L('Colore','Colour'))+`<i class="sep"></i>`+[3,6,12].map((w,i)=>`<button class="sw th" data-a="wbthick" data-v="${w}" aria-pressed="${thick===w}" aria-label="${L('Spessore','Thickness')} ${i+1}" style="--w:${w+3}px"></button>`).join('');
  if(tool==='hi')return sw('wbmk',MARKER,mk,L('Colore','Colour'));
+ if(extra==='photo')return`<button class="ob b" data-a="photos">${L('Carica','Upload')}</button><button class="ob b" data-a="paste">${L('Incolla','Paste')}</button><span class="obh">${L('oppure trascinala qui da un altro sito','or drag it here from another site')}</span>`;
  if(extra==='tape')return[0,1,2,3,4,5].map(i=>`<button class="tpb tp${i}" data-a="wbadd" data-k="t" data-v="${i}" aria-label="Washi ${i+1}"></button>`).join('');
  if(extra==='stk')return STK.map((s,i)=>`<button class="skb" data-a="wbadd" data-k="s" data-v="${i}" aria-label="${L('Adesivo','Sticker')} ${i+1}"><svg viewBox="0 0 100 100">${s}</svg></button>`).join('');
  const x=item(sel);if(!x)return'';const bt=(o,t)=>`<button class="ob" data-a="wbop" data-o="${o}">${t}</button>`;
@@ -664,7 +668,7 @@ const shrinkText=e=>{const t=e.firstElementChild,H=e.clientHeight-28;let f=Math.
 const selbox=()=>{const o=$('#sb');o?.remove();const x=item(sel);if(!x)return;const e=$(`#world [data-id="${CSS.escape(sel)}"]`);if(!e)return;const s=document.createElement('div');s.id='sb';s.style.cssText=`left:${x.x}px;top:${x.y}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px;transform:rotate(${num(x.r)}deg)`;s.innerHTML='<i class="hr"></i><i class="hz"></i>';$('#world').append(s)};
 const size=()=>{const e=$('#wb');if(e)e.style.height=full?'':Math.max(340,innerHeight-(e.getBoundingClientRect().top+scrollY)-(innerWidth<960?84:26))+'px'};
 function wb(){const w=$('#world');if(!w)return;size();place();if(sel&&!item(sel))sel='';w.innerHTML=S.board.map(x=>itemHTML(x,true)).join('');photos(w).then(()=>w.querySelectorAll('.ip img').forEach(m=>{const x=item(m.parentNode.dataset.id);if(!x||x.h)return;const f=()=>{x.h=Math.round(x.w*m.naturalHeight/m.naturalWidth)||x.w;m.parentNode.style.height=x.h+'px';dirty();if(sel===x.id)selbox()};m.complete&&m.naturalWidth?f():m.onload=f}));w.querySelectorAll('.in').forEach(shrinkText);
- $('#wbe').innerHTML=S.board.length?'':`<div class="wbempty"><h2>${L('Questa è la tua lavagna','This is your board')}</h2><p>${L('Metti le immagini della vita che vuoi, spostale come ti pare, aggiungi post-it, scritte e disegni.','Add images of the life you want, move them any way you like, and add notes, words and drawings.')}</p><button class="btn" data-a="photos">${L('Carica le prime foto','Upload your first photos')}</button></div>`;
+ $('#wbe').innerHTML=S.board.length?'':`<div class="wbempty"><h2>${L('Questa è la tua lavagna','This is your board')}</h2><p>${L('Metti le immagini della vita che vuoi, spostale come ti pare, aggiungi post-it, scritte e disegni.','Add images of the life you want, move them any way you like, and add notes, words and drawings.')}</p><p class="small">${phone()||matchMedia('(pointer:coarse)').matches?L('Puoi anche copiare una foto da un sito e incollarla: tocca Foto, poi Incolla.','You can also copy a photo from a site and paste it: tap Photo, then Paste.'):L('Puoi anche trascinarle da Pinterest o da un altro sito, oppure copiarle e incollarle.','You can also drag them from Pinterest or another site, or copy and paste them.')}</p><button class="btn" data-a="photos">${L('Carica le prime foto','Upload your first photos')}</button></div>`;
  if(!vw.ok)fitAll();else cam();selbox();bars2()}
 let stripWas='';
 /* the bars are updated in place: a tap that ends a text edit must still land on its button */
@@ -710,9 +714,9 @@ document.addEventListener('dblclick',e=>{const it=e.target.closest?.('#world .it
 document.addEventListener('wheel',e=>{if(!e.target.closest?.('#cv'))return;e.preventDefault();const r=$('#cv').getBoundingClientRect();if(e.ctrlKey||e.metaKey)zoom(Math.exp(-e.deltaY*.01),e.clientX-r.left,e.clientY-r.top);else{vw.x-=e.deltaX;vw.y-=e.deltaY;cam()}},{passive:false});
 const back2=(from,to)=>{if(!from.length)return;to.push(JSON.stringify(S.board));S.board=JSON.parse(from.pop());sel='';dirty();wb()};
 const WA={
- wbtool:b=>{const v=b.dataset.v;if(v==='photo'){pickFor='board';$('#pick').multiple=true;return $('#pick').click()}
+ wbtool:b=>{const v=b.dataset.v;
   if(v==='note'){const x=put({k:'n',w:190,h:190,c:NOTE[0],t:''});return edit(x.id)}if(v==='text'){const x=put({k:'w',w:300,h:0,fs:46,c:'#541613',t:''});return edit(x.id)}
-  if(v==='tape'||v==='stk'){extra=extra===v?'':v;tool='sel';sel='';selbox();return bars2()}tool=v;extra='';sel='';selbox();bars2()},
+  if(v==='tape'||v==='stk'||v==='photo'){extra=extra===v?'':v;tool='sel';sel='';selbox();return bars2()}tool=v;extra='';sel='';selbox();bars2()},
  wbadd:b=>put(b.dataset.k==='t'?{k:'t',w:180,h:32,p:+b.dataset.v,r:-4}:{k:'s',w:90,h:90,p:+b.dataset.v}),
  wbink:b=>{ink=+b.dataset.v;bars2()},wbthick:b=>{thick=+b.dataset.v;bars2()},wbmk:b=>{mk=+b.dataset.v;bars2()},
  wbcol:b=>{const x=item(sel);if(!x)return;snap();x.c=(x.k==='n'?NOTE:x.m?MARKER:INK)[b.dataset.v];dirty();wb()},
@@ -729,7 +733,7 @@ document.addEventListener('keydown',e=>{if(!$('#cv')||D.open||SH.open||e.target.
  if(!x)return;if(m&&k==='d'){e.preventDefault();return WA.wbop({dataset:{o:'dup'}})}if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();return WA.wbop({dataset:{o:'del'}})}
  const a={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(a){e.preventDefault();if(!e.repeat)snap();const n=e.shiftKey?20:4;x.x+=a[0]*n;x.y+=a[1]*n;dirty();wb()}});
 document.addEventListener('focusin',e=>{const it=e.target.closest?.('#world .it');if(it&&it.matches(':focus-visible')&&!act&&sel!==it.dataset.id&&!e.target.closest('.ed')){sel=it.dataset.id;extra='';selbox();bars2()}});
-document.addEventListener('paste',e=>{if(!$('#cv')||e.target.matches?.('input,textarea'))return;const f=[...(e.clipboardData?.files||[])].filter(x=>x.type.startsWith('image/'));if(f.length){e.preventDefault();addPhotos(f,'board')}});
+document.addEventListener('paste',e=>{if(!okDrop()||e.target.matches?.('input,textarea')||e.target.isContentEditable)return;const d=e.clipboardData;if([...(d?.files||[])].some(x=>x.type.startsWith('image/'))||picUrl(d?.getData('text/html'),d?.getData('text/plain')?.trim())){e.preventDefault();takePics(d)}});
 addEventListener('resize',()=>{fitMini(document);size()});
 /* ---------- exercises: things to do, not forms to fill ---------- */
 const EX=['dump','edit','not','map','clock','dec','fear'];
@@ -1148,8 +1152,21 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.datas
  if(f==='val'){const v=$('#ownval').value.trim();if(!v)return;if(S.vals.length>=5)return toast(L('Cinque al massimo: togline uno per cambiarlo.','Five at most: remove one to swap.'));if(!S.vals.includes(v))S.vals.push(v);dirty();draw();$('#ownval').focus()}
  if(f==='wish'){const v=$('#quick').value.trim();if(!v)return;S.wish=S.wish.filter(w=>w.t?.trim());const cv=e.target.querySelector('select')?.value;S.wish.push({id:uid(),t:v,...(cv&&cv!=='+'?{cat:cv}:{})});dirty();draw();$('#quick').focus({preventScroll:true})}});
 document.addEventListener('keydown',e=>{const k=e.target.dataset?.k||'';if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey&&/^(wish|books|acts|q\.\d\.hab|wish\.\d+\.steps)\.\d+\.t$/.test(k)&&!(sh?.e==='goal'&&/^wish\.\d+\.t$/.test(k))){e.preventDefault();A.add({dataset:{p:k.replace(/\.\d+\.t$/,'')}})}});
-document.addEventListener('dragover',e=>e.preventDefault());
-document.addEventListener('drop',e=>{e.preventDefault();const f=[...(e.dataTransfer?.files||[])].filter(x=>x.type.startsWith('image/'));if(f.length&&$('#cv')&&!D.open&&!SH.open)addPhotos(f,'board',wat(e))});
+/* pictures from other sites: dragged, or copied and pasted */
+const okDrop=()=>$('#cv')&&!D.open&&!SH.open&&!WL.open&&!CR.open,dragPic=e=>{const t=[...(e.dataTransfer?.types||[])];return t.includes('Files')||t.includes('text/uri-list')||t.includes('text/html')};let dragT=0;
+const dragOff=()=>{clearTimeout(dragT);$('#wb')?.classList.remove('dropping')};
+document.addEventListener('dragover',e=>{e.preventDefault();if(!okDrop()||!dragPic(e))return;const w=$('#wb');w.dataset.drop=L('Lascia qui la foto','Drop the photo here');w.classList.add('dropping');e.dataTransfer.dropEffect='copy';clearTimeout(dragT);dragT=setTimeout(dragOff,400)});
+document.addEventListener('drop',e=>{e.preventDefault();dragOff();if(okDrop())takePics(e.dataTransfer,wat(e),1)});
+const picUrl=(h,t)=>{let u='';if(h){const im=new DOMParser().parseFromString(h,'text/html').querySelector('img');if(im){const ss=(im.getAttribute('srcset')||'').split(/,\s+/).map(x=>x.trim().split(/\s+/)).filter(x=>/^https?:/.test(x[0]||'')).sort((a,b)=>parseFloat(b[1]||1)-parseFloat(a[1]||1));u=ss[0]?.[0]||im.getAttribute('src')||''}}if(!u&&/^(https?:\/\/|data:image\/)\S+$/.test(t||''))u=t;return/^(https?:|data:image\/)/.test(u)?u:''};
+const fromUrl=async u=>{if(u.startsWith('data:'))return unb(u);const l=/\/\/i\.pinimg\.com\/\d+x/.test(u)?[u.replace(/(pinimg\.com\/)\d+x\d*(_RS)?\//,'$1736x/'),u]:[u];for(const x of l){const c=new AbortController,t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(x,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal}),b=r.ok&&await r.blob();if(b&&b.type.startsWith('image/')&&!b.type.includes('svg'))return b}catch(e){}finally{clearTimeout(t)}}return null};
+const MAC=/Mac|iPhone|iPad/.test(navigator.userAgent);
+async function takePics(dt,at,drag){if(!dt)return;const f=[...(dt.files||[])].filter(x=>x.type.startsWith('image/')),u=picUrl(dt.getData('text/html'),(dt.getData('text/uri-list')||dt.getData('text/plain')||'').split('\n').find(x=>x&&x[0]!=='#')?.trim());
+ if(f.length>1||f.length&&!/pinimg\.com/.test(u))return addPhotos(f,'board',at);if(!u)return;toast(L('Prendo la foto…','Getting the photo…'));const b=await fromUrl(u)||f[0];if(b&&$('#cv'))return addPhotos([b],'board',at);
+ toast(drag?(MAC?L('Questo sito non lascia trascinare la foto. Fai clic destro, “Copia immagine”, poi premi ⌘V qui.','This site won’t let you drag the photo. Right-click, “Copy image”, then press ⌘V here.'):L('Questo sito non lascia trascinare la foto. Fai clic destro, “Copia immagine”, poi premi Ctrl+V qui.','This site won’t let you drag the photo. Right-click, “Copy image”, then press Ctrl+V here.')):L('Hai copiato un link, non la foto. Usa “Copia immagine” e riprova.','You copied a link, not the photo. Use “Copy image” and try again.'))}
+const pasteBtn=async()=>{let l;try{l=await navigator.clipboard.read()}catch(e){return toast(phone()?L('Non riesco a leggere ciò che hai copiato. Salva la foto e usa “Carica”.','I can’t read what you copied. Save the photo and use “Upload”.'):MAC?L('Premi ⌘V per incollare la foto.','Press ⌘V to paste the photo.'):L('Premi Ctrl+V per incollare la foto.','Press Ctrl+V to paste the photo.'))}
+ const f=[];let h='',t='';for(const i of l){const k=i.types.find(x=>x.startsWith('image/'));if(k)f.push(await i.getType(k));else{if(i.types.includes('text/html'))h=await(await i.getType('text/html')).text();if(i.types.includes('text/plain'))t=await(await i.getType('text/plain')).text()}}
+ if(!f.length&&!picUrl(h,t.trim()))return toast(L('Non hai copiato nessuna foto. Tieni premuta un’immagine, scegli Copia e torna qui.','You haven’t copied a photo. Press and hold an image, choose Copy and come back.'));takePics({files:f,getData:k=>k==='text/html'?h:k==='text/plain'?t.trim():''})};
+A.paste=pasteBtn;
 
 /* ---------- start ---------- */
 async function start(d){
